@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: crm-rbac-postgres
+    environment:
+      POSTGRES_DB: crm_rbac
+      POSTGRES_USER: crm_user
+      POSTGRES_PASSWORD: crm_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - crm_pg_data:/var/lib/postgresql/data
+volumes:
+  crm_pg_data:
